@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -33,9 +34,11 @@ public class Agence {
     private String adresse;
     private String telephone;
 
+    @JsonIgnoreProperties({"agence", "reservations", "maintenances", "equipements"})
     @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Vehicule> vehicules = new ArrayList<>();
 
+    @JsonIgnoreProperties({"agence"})
     @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Employe> employes = new ArrayList<>();
 }

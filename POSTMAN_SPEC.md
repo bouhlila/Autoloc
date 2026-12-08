@@ -1,7 +1,7 @@
 # AutoLoc — Spécifications des requêtes POSTMAN (CRUD toutes entités)
 
-Base URL : `http://localhost:8081/api`
-> **Note :** le port 8080 est occupé par le service Oracle TNS Listener (TNSLSNR) installé sur la machine ; l'application tourne donc sur le port **8081**.
+Base URL : `http://localhost:8082/api`
+> **Note :** le port 8080 est occupé par Oracle (TNS Listener) et le port 8081 par WSL. L'application tourne donc sur le port **8082**.
 Méthodes : GET, POST, PUT, DELETE
 Content-Type : `application/json`
 

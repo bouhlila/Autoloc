@@ -1,0 +1,24 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Compilation') {
+            steps {
+              sh 'mvn compile'
+            }
+        }
+
+        stage('Qualité et tests unitaires') {
+            steps {
+                echo 'Vérification de la qualité du code'
+                echo 'Exécution des tests unitaires'
+            }
+        }
+
+        stage('Création du livrable') {
+            steps {
+                sh 'mvn package'         
+            }
+        }
+    }
+}
